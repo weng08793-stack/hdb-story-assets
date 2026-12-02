@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Shophouse</title>
+<style>
+html,body{margin:0;height:100%;background:#FDF8FA;overflow:hidden}
+svg{width:100%;height:100%;display:block}
+.lan{transform-origin:31px 78px;animation:sway 2.4s ease-in-out infinite}
+.shL{transform-box:fill-box;transform-origin:left;animation:sh 3s ease-in-out infinite}
+.shR{transform-box:fill-box;transform-origin:right;animation:sh 3s ease-in-out infinite}
+.c1{animation:drift 6s ease-in-out infinite}
+.c2{animation:drift 6s ease-in-out infinite reverse}
+@keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes sh{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.35)}}
+@keyframes drift{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+</style></head><body>
+<svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid meet">
+<g fill="none" stroke="#3B2F36" stroke-width="1.8" stroke-linecap="round">
+<path class="c1" d="M8 30q6-9 13-2q5-5 10 2"/><path class="c2" d="M100 22q5-7 10-1"/></g>
+<g stroke="#3B2F36" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M26 34L60 18L94 34Z" fill="#F3C6DA"/>
+<rect x="28" y="34" width="64" height="88" fill="#FBEAF1"/>
+<path d="M28 76h64" fill="none"/>
+<rect x="38" y="44" width="16" height="24" fill="#FDF5F8" stroke-width="1.6"/>
+<rect class="shL" x="38" y="44" width="5" height="24" fill="#9FD3C7" stroke-width="1.6"/>
+<rect class="shR" x="49" y="44" width="5" height="24" fill="#9FD3C7" stroke-width="1.6"/>
+<rect x="66" y="44" width="16" height="24" fill="#FDF5F8" stroke-width="1.6"/>
+<rect class="shL" x="66" y="44" width="8" height="24" fill="#9FD3C7" stroke-width="1.6"/>
+<rect class="shR" x="74" y="44" width="8" height="24" fill="#9FD3C7" stroke-width="1.6"/>
+<path d="M50 122V96q10-12 20 0v26" fill="#E9A7C3"/>
+<path d="M36 86h10M74 86h10" fill="none"/>
+<g class="lan"><path d="M31 78v6" fill="none"/><ellipse cx="31" cy="90" rx="5" ry="6.5" fill="#C2457A" stroke-width="1.6"/></g>
+<path d="M14 126c8-6 20 2 32-1s30-3 42 0s16 6 22 2" fill="none"/>
+<path d="M22 133h30M64 133h34" fill="none" stroke-width="1.6"/>
+</g>
+<text x="60" y="148" text-anchor="middle" font-size="15" font-weight="600" fill="#3B2F36" font-family="Helvetica,Arial,sans-serif">sg</text>
+</svg></body></html>
