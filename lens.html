@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lend on value</title>
+<style>
+html,body{margin:0;height:100%;background:#FDF8FA;overflow:hidden}
+svg{display:block;width:100%;height:100%}
+.ar,.vt{transition:opacity .5s ease}
+</style>
+</head>
+<body>
+<svg id="s" viewBox="0 0 440 200" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A magnifying glass passes over HDB blocks; rising arrows fade and valued tags appear">
+<g id="blk"></g>
+<line x1="0" y1="190" x2="440" y2="190" stroke="#3a2a32" stroke-width="1.6"/>
+<g id="lens">
+<circle r="30" fill="#ffffff" fill-opacity=".5" stroke="#3a2a32" stroke-width="3.2"/>
+<path d="M-17 -12 Q-12 -21 -2 -23" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<line x1="22" y1="22" x2="44" y2="44" stroke="#3a2a32" stroke-width="6" stroke-linecap="round"/>
+<line x1="24" y1="24" x2="42" y2="42" stroke="#C9548A" stroke-width="2.8" stroke-linecap="round"/>
+</g>
+</svg>
+<script>
+(function(){
+var B=[[20,92],[104,70],[188,104],[272,80],[356,98]],W=64,h='';
+B.forEach(function(b,k){
+  var x=b[0],top=b[1],cx=x+W/2,r,c;
+  h+='<rect x="'+(x+22)+'" y="'+(top-9)+'" width="20" height="9" fill="#F7DCE8" stroke="#3a2a32" stroke-width="1.2"/>';
+  h+='<rect x="'+x+'" y="'+top+'" width="'+W+'" height="'+(190-top)+'" fill="#FBEAF1" stroke="#3a2a32" stroke-width="1.7"/>';
+  for(r=top+10;r<176;r+=14){for(c=0;c<4;c++){h+='<rect x="'+(x+8+c*13)+'" y="'+r+'" width="8" height="8" fill="#cfe9e1" stroke="#3a2a32" stroke-width=".7"/>';}}
+  h+='<path d="M'+(cx-7)+' 190 L'+(cx-7)+' 180 L'+(cx+7)+' 180 L'+(cx+7)+' 190" fill="#E9A7C3" stroke="#3a2a32" stroke-width="1.2"/>';
+  h+='<g class="ar" id="ar'+k+'"><path d="M'+cx+' '+(top-44)+' L'+cx+' '+(top-16)+'" stroke="#C9548A" stroke-width="3.2" stroke-linecap="round"/><path d="M'+(cx-9)+' '+(top-35)+' L'+cx+' '+(top-46)+' L'+(cx+9)+' '+(top-35)+'" fill="none" stroke="#C9548A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  h+='<g class="vt" id="vt'+k+'" opacity="0"><rect x="'+(cx-30)+'" y="'+(top-40)+'" width="60" height="22" rx="11" fill="#8E1F52"/><text x="'+(cx-7)+'" y="'+(top-25)+'" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#fff">valued</text><path d="M'+(cx+13)+' '+(top-30)+' l3.5 3.5 l7 -7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>';
+});
+document.getElementById('blk').innerHTML=h;
+var lens=document.getElementById('lens'),T=9000,t0=null;
+function f(t){
+  if(t0===null)t0=t;
+  var p=((t-t0)%T)/T;
+  var x=-40+Math.min(p/0.72,1)*520;
+  var y=118+Math.sin(p*14)*7;
+  lens.setAttribute('transform','translate('+x+','+y+')');
+  B.forEach(function(b,k){
+    var on=x>b[0]+W/2&&p<0.94;
+    document.getElementById('ar'+k).style.opacity=on?0:1;
+    document.getElementById('vt'+k).style.opacity=on?1:0;
+  });
+  requestAnimationFrame(f);
+}
+requestAnimationFrame(f);
+})();
+</script>
+</body>
+</html>
