@@ -6,7 +6,7 @@
 <title>Lend on value</title>
 <style>
 html,body{margin:0;height:100%;background:#FDF8FA;overflow:hidden}
-svg{display:block;width:100%;height:100%}
+svg{display:block;width:100%;height:100%;overflow:hidden}
 .ar,.vt{transition:opacity .5s ease}
 </style>
 </head>
@@ -38,7 +38,7 @@ var lens=document.getElementById('lens'),T=9000,t0=null;
 function f(t){
   if(t0===null)t0=t;
   var p=((t-t0)%T)/T;
-  var x=-40+Math.min(p/0.72,1)*520;
+  var x=-60+Math.min(p/0.72,1)*620;
   var y=118+Math.sin(p*14)*7;
   lens.setAttribute('transform','translate('+x+','+y+')');
   B.forEach(function(b,k){
